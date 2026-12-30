@@ -26,9 +26,13 @@ This repository deploys via GitHub Actions (`.github/workflows/static.yml`, pinn
 
 ## Updating the app
 
-Tap the version badge (top right) to check for a newer version. The app validates `version.json` on the server, triggers the service worker update, waits for installation, and reloads when the new offline cache is ready.
+Tap the version badge (top right) to check for a newer version. The app validates `version.json` on the server, triggers the service worker update, waits for activation, and reloads when the new offline cache is ready.
 
 ## Update history
+
+### Version 1.5, Date: 2026-12-30
+
+Changes: Aborted stale `.zip` downloads after result invalidation (`resultsEpoch`), cleaned up partial `files`/object URLs/`#out` nodes on mid-batch generation errors, and zeroed temporary canvas dimensions after `toBlob()`. Scoped `sw.js` cache lookups to the active cache `C`, redirected offline deep-path navigations (`302`) to the scope root so relative assets load cleanly, and hardened the SW update flow to wait for `activated` state, detect `activating` workers, verify the target `qr-stamper-v*` cache, and distinguish install/timeout errors from connection errors. Guarded `preview()` against `>100`-character line 1, out-of-bounds white boxes, unpaired UTF-16 surrogates, and raw string throws from `qrcode.js`; bounded the synchronous `fitQR()` loop when entries exceed 20. Added `appliedSeq` protection so failed newer template loads do not cancel valid pending loads, and cleared stale custom templates and `#tplname` on failed `pageshow` resets. Added full-resolution 4-strip edge refinement using the winning pass threshold (`245` or `253`) so `default-template.png` detects exact `[279, 963, 473, 495]`. Added unpaired UTF-16 surrogate rejection with line-numbered errors, `role="status" aria-live="polite"` on `#detmsg`, `<link rel="icon" type="image/png" href="icons/icon-192.png">`, `Number()` coordinate parsing for scientific notation, scaled/reused `rAF`-coalesced `#pv` preview rendering (keeping full-resolution exports), and disabled `#detect` when no template is loaded.
 
 ### Version 1.4, Date: 2026-12-27
 
